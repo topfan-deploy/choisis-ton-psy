@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
@@ -16,6 +16,12 @@ export default function Dashboard() {
   const [withdrawPhone, setWithdrawPhone] = useState('');
   const [processing, setProcessing] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+  const [profilePhoto, setProfilePhoto] = useState(null);
+  const [verified, setVerified] = useState(0);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [uploadingDiploma, setUploadingDiploma] = useState(false);
+  const photoInputRef = useRef(null);
+  const diplomaInputRef = useRef(null);
 
   useEffect(() => {
     if (!user) {
@@ -23,7 +29,59 @@ export default function Dashboard() {
       return;
     }
     loadDashboard();
+    loadProfile();
   }, [user]);
+
+  const loadProfile = async () => {
+    try {
+      const res = await api.get('/profile/my');
+      setProfilePhoto(res.data.photo_url || null);
+      setVerified(res.data.verified || 0);
+    } catch (err) {
+      console.error('Failed to load profile:', err);
+    }
+  };
+
+  const fileToBase64 = (file) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    try {
+      const base64 = await fileToBase64(file);
+      await api.post('/profile/photo', { photo: base64 });
+      setProfilePhoto(base64);
+    } catch (err) {
+      alert(err.response?.data?.error || 'Erreur lors du téléchargement de la photo');
+    } finally {
+      setUploadingPhoto(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleDiplomaUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploadingDiploma(true);
+    try {
+      const base64 = await fileToBase64(file);
+      await api.post('/profile/diploma', { diploma: base64 });
+      setVerified(1);
+    } catch (err) {
+      alert(err.response?.data?.error || 'Erreur lors du téléchargement du diplôme');
+    } finally {
+      setUploadingDiploma(false);
+      e.target.value = '';
+    }
+  };
 
   const loadDashboard = async () => {
     try {
@@ -93,6 +151,62 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <h1>Tableau de bord</h1>
+
+      {/* Profile Section */}
+      <div className="profile-section">
+        <div className="profile-top">
+          <div className="profile-avatar">
+            {profilePhoto ? (
+              <img src={profilePhoto} alt="Photo de profil" />
+            ) : (
+              user?.name?.split(' ').map(n => n[0]).join('').slice(0, 2) || '?'
+            )}
+          </div>
+          <div>
+            <h3 style={{ margin: 0 }}>{user?.name}</h3>
+            <input
+              type="file"
+              accept="image/*"
+              ref={photoInputRef}
+              onChange={handlePhotoUpload}
+              style={{ display: 'none' }}
+            />
+            <button
+              className="btn btn-secondary btn-sm"
+              style={{ marginTop: '0.5rem' }}
+              onClick={() => photoInputRef.current?.click()}
+              disabled={uploadingPhoto}
+            >
+              {uploadingPhoto ? 'Envoi...' : 'Changer la photo'}
+            </button>
+          </div>
+        </div>
+
+        <div className="profile-verification">
+          <h4>Documents de vérification</h4>
+          <div className="profile-verification-row">
+            <span className={`verification-badge ${verified === 0 ? 'unverified' : verified === 1 ? 'pending' : 'verified'}`}>
+              {verified === 0 && 'Non vérifié'}
+              {verified === 1 && 'En attente de vérification'}
+              {verified === 2 && 'Vérifié'}
+            </span>
+            <input
+              type="file"
+              accept="image/*,.pdf"
+              ref={diplomaInputRef}
+              onChange={handleDiplomaUpload}
+              style={{ display: 'none' }}
+            />
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => diplomaInputRef.current?.click()}
+              disabled={uploadingDiploma}
+            >
+              {uploadingDiploma ? 'Envoi...' : 'Télécharger mon diplôme'}
+            </button>
+          </div>
+        </div>
+      </div>
 
       {/* Wallet Section */}
       <div className="wallet-card">

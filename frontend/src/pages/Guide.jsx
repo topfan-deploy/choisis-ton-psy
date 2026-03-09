@@ -243,18 +243,18 @@ export default function Guide() {
         <h1>Guide de la santé mentale</h1>
         <p>
           Tout ce que vous devez savoir sur la santé mentale, les troubles courants,
-          les différents types de psychologues et comment ils peuvent vous aider.
+          les différents types de psy et comment ils peuvent vous aider.
         </p>
       </div>
 
       {/* Intro */}
       <section className="guide-intro">
-        <h2>Pourquoi consulter un psychologue ?</h2>
+        <h2>Pourquoi consulter un psy ?</h2>
         <div className="intro-cards">
           <div className="intro-card">
             <span className="intro-icon">&#128154;</span>
             <h3>Prendre soin de soi</h3>
-            <p>La santé mentale est aussi importante que la santé physique. Un psychologue vous aide à maintenir votre équilibre émotionnel.</p>
+            <p>La santé mentale est aussi importante que la santé physique. Un psy vous aide à maintenir votre équilibre émotionnel.</p>
           </div>
           <div className="intro-card">
             <span className="intro-icon">&#128161;</span>
@@ -671,9 +671,9 @@ export default function Guide() {
       {/* CTA */}
       <section className="guide-cta">
         <h2>Prêt(e) à franchir le pas ?</h2>
-        <p>Trouvez le psychologue qui vous correspond et prenez rendez-vous en quelques clics.</p>
+        <p>Trouvez le psy qui vous correspond et prenez rendez-vous en quelques clics.</p>
         <Link to="/psychologues" className="btn btn-primary btn-lg">
-          Trouver un psychologue
+          Trouver un psy
         </Link>
       </section>
     </div>

@@ -86,13 +86,28 @@ export default function PsychologistDetail() {
   };
 
   if (loading) return <div className="loading">Chargement...</div>;
-  if (!psy) return <div className="error">Psychologue non trouvé</div>;
+  if (!psy) return <div className="error">Psy non trouvé</div>;
 
   return (
     <div className="psy-detail">
       <div className="psy-detail-header">
-        <div className="psy-avatar large">
-          {psy.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+        <div className="psy-avatar large" style={{ position: 'relative', overflow: 'visible' }}>
+          {psy.photo_url ? (
+            <img src={psy.photo_url} alt={psy.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+          ) : (
+            psy.name.split(' ').map(n => n[0]).join('').slice(0, 2)
+          )}
+          {psy.verified === 2 && (
+            <span
+              style={{
+                position: 'absolute', bottom: 2, right: 2,
+                background: '#2e7d32', color: '#fff', borderRadius: '50%',
+                width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: '0.9rem', border: '2px solid #fff', lineHeight: 1,
+              }}
+              title="Vérifié"
+            >&#10003;</span>
+          )}
         </div>
         <div>
           <h1>{psy.name}</h1>
@@ -127,7 +142,7 @@ export default function PsychologistDetail() {
 
         {user && (
           <section className="psy-section">
-            <h2>Consulter ce psychologue</h2>
+            <h2>Consulter ce psy</h2>
 
             {/* Step indicator */}
             <div className="booking-steps">
@@ -218,7 +233,7 @@ export default function PsychologistDetail() {
         {!user && (
           <section className="psy-section">
             <div className="login-prompt">
-              <p>Connectez-vous pour prendre rendez-vous et discuter avec ce psychologue.</p>
+              <p>Connectez-vous pour prendre rendez-vous et discuter avec ce psy.</p>
               <Link to="/connexion" className="btn btn-primary">Se connecter</Link>
               <Link to="/inscription" className="btn btn-secondary" style={{ marginLeft: '0.5rem' }}>S'inscrire</Link>
             </div>

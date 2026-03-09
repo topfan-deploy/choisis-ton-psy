@@ -131,7 +131,7 @@ export default function Payment() {
       <div className="payment-summary">
         <h3>Récapitulatif</h3>
         <div className="summary-details">
-          <p><strong>Psychologue :</strong> {appointment.psychologist_name}</p>
+          <p><strong>Psy :</strong> {appointment.psychologist_name}</p>
           <p><strong>Date :</strong> {new Date(appointment.date + 'T00:00:00').toLocaleDateString('fr-FR', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
           })} à {appointment.time}</p>

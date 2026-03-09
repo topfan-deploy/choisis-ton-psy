@@ -5,18 +5,18 @@ export default function Home() {
     <div className="home">
       <section className="hero">
         <div className="hero-content">
-          <h1>Trouvez le psychologue qui vous correspond</h1>
+          <h1>Trouvez le psy qui vous correspond</h1>
           <p>
             La 1ère plateforme de santé mentale en Afrique francophone.
-            Parcourez les profils de psychologues qualifiés, lisez les avis
+            Parcourez les profils de psy qualifiés, lisez les avis
             et prenez rendez-vous en quelques clics.
           </p>
           <div className="hero-actions">
             <Link to="/psychologues" className="btn btn-primary btn-lg">
-              Trouver un psychologue
+              Trouver un psy
             </Link>
             <Link to="/guide" className="btn btn-secondary btn-lg">
-              Comprendre les spécialités
+              Découvrir les spécialités
             </Link>
           </div>
         </div>

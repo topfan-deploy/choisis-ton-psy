@@ -11,6 +11,7 @@ const appointmentRoutes = require('../backend/routes/appointments');
 const paymentRoutes = require('../backend/routes/payments');
 const messageRoutes = require('../backend/routes/messages');
 const dashboardRoutes = require('../backend/routes/dashboard');
+const profileRoutes = require('../backend/routes/profile');
 
 const app = express();
 
@@ -38,7 +39,7 @@ app.use(cors({
 }));
 
 // Limit request body size to prevent abuse
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '2mb' }));
 
 // Global rate limit: 100 requests per minute per IP
 const globalLimiter = rateLimit({
@@ -78,5 +79,6 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/profile', profileRoutes);
 
 module.exports = app;

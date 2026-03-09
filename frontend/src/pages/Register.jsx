@@ -80,13 +80,13 @@ export default function Register() {
             type="button"
           >
             <span className="role-icon">&#129657;</span>
-            Psychologue
+            Psy
           </button>
         </div>
 
         <p className="role-desc">
           {role === 'patient'
-            ? 'Trouvez un psychologue et prenez rendez-vous en ligne.'
+            ? 'Trouvez un psy et prenez rendez-vous en ligne.'
             : 'Créez votre profil professionnel et recevez des patients.'}
         </p>
 

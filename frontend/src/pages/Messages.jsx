@@ -52,7 +52,7 @@ export default function Messages() {
       loadMessages(res.data.id);
     } catch (err) {
       if (err.response?.data?.requires_payment) {
-        alert('Vous devez d\'abord payer une consultation avec ce psychologue avant de pouvoir discuter. Rendez-vous sur son profil pour réserver et payer.');
+        alert('Vous devez d\'abord payer une consultation avec ce psy avant de pouvoir discuter. Rendez-vous sur son profil pour réserver et payer.');
         navigate(`/psychologue/${psychologistId}`);
       } else {
         console.error(err);
@@ -175,7 +175,7 @@ export default function Messages() {
           </>
         ) : (
           <div className="no-conv-selected">
-            <p>Sélectionnez une conversation ou démarrez-en une depuis le profil d'un psychologue.</p>
+            <p>Sélectionnez une conversation ou démarrez-en une depuis le profil d'un psy.</p>
           </div>
         )}
       </div>

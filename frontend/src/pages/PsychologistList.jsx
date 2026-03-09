@@ -28,12 +28,12 @@ export default function PsychologistList() {
 
   return (
     <div className="page">
-      <h1>Trouver un psychologue</h1>
+      <h1>Trouver un psy</h1>
       <SearchFilters onFilter={fetchPsychologists} />
       {loading ? (
         <div className="loading">Chargement...</div>
       ) : psychologists.length === 0 ? (
-        <div className="empty">Aucun psychologue trouvé avec ces critères.</div>
+        <div className="empty">Aucun psy trouvé avec ces critères.</div>
       ) : (
         <div className="psy-grid">
           {psychologists.map(psy => (

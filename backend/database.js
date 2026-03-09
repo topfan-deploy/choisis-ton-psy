@@ -68,6 +68,9 @@ function initSchema() {
       approach TEXT,
       rating REAL DEFAULT 0,
       review_count INTEGER DEFAULT 0,
+      photo_url TEXT,
+      diploma_url TEXT,
+      verified INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES users(id)
     )
@@ -318,6 +321,34 @@ function seedData() {
       approach: 'Psychologie positive, Coaching cognitif',
       rating: 4.5,
       review_count: 33
+    },
+    {
+      name: 'Dr. Géraldine Ahouandjinou',
+      specialty: 'Psychologie clinique',
+      description: 'Psychologue clinicienne spécialisée dans la gestion du stress, de l\'anxiété et des troubles de l\'humeur. 8 ans d\'expérience en accompagnement individuel et familial. Approche adaptée aux réalités béninoises.',
+      city: 'Cotonou',
+      address: 'Boulevard Saint-Michel, Ganhi, Cotonou',
+      phone: '+229 21 31 45 67',
+      email: 'geraldine.ahouandjinou@choisistonpsy.com',
+      price: 15000,
+      languages: 'Français, Fon, Yoruba',
+      approach: 'TCC, Thérapie systémique',
+      rating: 4.7,
+      review_count: 42
+    },
+    {
+      name: 'Dr. Codjo Hounkpatin',
+      specialty: 'Psychologie de l\'enfant',
+      description: 'Psychologue spécialisé dans le développement de l\'enfant et de l\'adolescent. Troubles du comportement, difficultés scolaires, accompagnement parental et médiation familiale.',
+      city: 'Cotonou',
+      address: 'Quartier Akpakpa, Cotonou',
+      phone: '+229 97 88 12 34',
+      email: 'codjo.hounkpatin@choisistonpsy.com',
+      price: 12000,
+      languages: 'Français, Fon, Mina',
+      approach: 'Thérapie par le jeu, Psychologie du développement',
+      rating: 4.8,
+      review_count: 37
     }
   ];
 

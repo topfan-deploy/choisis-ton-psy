@@ -12,6 +12,7 @@ const appointmentRoutes = require('./routes/appointments');
 const paymentRoutes = require('./routes/payments');
 const messageRoutes = require('./routes/messages');
 const dashboardRoutes = require('./routes/dashboard');
+const profileRoutes = require('./routes/profile');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -25,7 +26,7 @@ app.use(helmet({
 app.use(cors());
 
 // Limit request body size
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '2mb' }));
 
 // Global rate limit: 100 requests per minute per IP
 app.use(rateLimit({
@@ -56,6 +57,7 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/profile', profileRoutes);
 
 // SPA fallback
 app.get('*', (req, res) => {
