@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: choisis-ton-psy
+    runtime: node
+    buildCommand: cd backend && npm install && cd ../frontend && npm install && npx vite build
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: JWT_SECRET
+        generateValue: true
