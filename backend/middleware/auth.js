@@ -1,6 +1,8 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'choisis-ton-psy-afrique-2026-prod-secret';
+const crypto = require('crypto');
+// Use env variable in production, generate random secret for local dev (changes per restart)
+const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 
 function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;

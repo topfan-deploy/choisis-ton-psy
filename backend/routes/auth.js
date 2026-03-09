@@ -13,6 +13,18 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ error: 'Tous les champs sont requis' });
     }
 
+    // Input validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email) || email.length > 254) {
+      return res.status(400).json({ error: 'Email invalide' });
+    }
+    if (password.length < 6 || password.length > 128) {
+      return res.status(400).json({ error: 'Le mot de passe doit contenir entre 6 et 128 caractères' });
+    }
+    if (name.length > 100) {
+      return res.status(400).json({ error: 'Le nom est trop long' });
+    }
+
     const userRole = role === 'psychologist' ? 'psychologist' : 'patient';
 
     if (userRole === 'psychologist' && (!specialty || !city || !phone)) {

@@ -3,28 +3,36 @@ const fs = require('fs');
 const path = require('path');
 
 const DB_PATH = path.join(__dirname, 'data', 'choisis-ton-psy.db');
+const IS_SERVERLESS = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME;
 
 let db;
 
 async function getDb() {
   if (db) return db;
 
-  const SQL = await initSqlJs();
+  const sqlConfig = {};
+  // Explicitly point to the WASM file
+  const wasmPath = path.join(path.dirname(require.resolve('sql.js')), 'sql-wasm.wasm');
+  if (fs.existsSync(wasmPath)) {
+    sqlConfig.locateFile = () => wasmPath;
+  }
+  const SQL = await initSqlJs(sqlConfig);
 
-  if (fs.existsSync(DB_PATH)) {
+  if (!IS_SERVERLESS && fs.existsSync(DB_PATH)) {
     const buffer = fs.readFileSync(DB_PATH);
     db = new SQL.Database(buffer);
   } else {
     db = new SQL.Database();
     initSchema();
     seedData();
-    saveDb();
+    if (!IS_SERVERLESS) saveDb();
   }
 
   return db;
 }
 
 function saveDb() {
+  if (IS_SERVERLESS) return; // Read-only filesystem on serverless
   const data = db.export();
   const buffer = Buffer.from(data);
   fs.writeFileSync(DB_PATH, buffer);
